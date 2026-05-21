@@ -4,26 +4,6 @@
   x-data="{ 
     darkMode: localStorage.getItem('theme') === 'dark', 
     mobileMenu: false,
-    cartOpen: false,
-    cart: [],
-    addToCart(item) {
-      const existing = this.cart.find(i => i.id === item.id);
-      if (existing) {
-        existing.quantity++;
-      } else {
-        this.cart.push({ ...item, quantity: 1 });
-      }
-      this.cartOpen = true;
-    },
-    removeFromCart(index) {
-      this.cart.splice(index, 1);
-    },
-    get cartTotal() {
-      return this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-    },
-    get cartCount() {
-      return this.cart.reduce((sum, item) => sum + item.quantity, 0);
-    }
   }"
   @add-to-cart.window="addToCart($event.detail)"
   :class="{ 'dark': darkMode }"
@@ -230,7 +210,7 @@
           </p>
           <div class="flex flex-col sm:flex-row gap-4">
             <a
-              href="#shop"
+              href="shop.html"
               class="bg-primary text-white font-black text-lg px-10 py-4 rounded-2xl shadow-xl shadow-primary/30 hover:brightness-110 transition-all text-center"
               >Explore Shop</a
             >
@@ -545,156 +525,6 @@
         </div>
       </div>
     </section>
-    <!-- Our Team Section -->
-    <section class="py-20 bg-white dark:bg-slate-900">
-      <div class="max-w-7xl mx-auto px-4 lg:px-8">
-        <div class="text-center mb-16">
-          <h2 class="text-4xl md:text-5xl font-black uppercase italic mb-4">
-            Meet Our <span class="text-primary">Experts</span>
-          </h2>
-          <p
-            class="text-slate-500 dark:text-slate-400 font-medium max-w-2xl mx-auto"
-          >
-            Our team consists of former professional athletes and equipment
-            specialists dedicated to helping you find the perfect gear.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap justify-center gap-8 max-w-[960px] mx-auto">
-          <!-- Team Member 1 -->
-          <div class="team-member-card group w-full sm:w-60">
-            <div
-              class="relative h-96 rounded-[3rem] overflow-hidden mb-6 shadow-xl"
-            >
-              <img
-                src="./picture/ChatGPT Image May 1, 2026, 01_14_39 PM.png"
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                alt="Team 1"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-8"
-              ></div>
-            </div>
-            <div class="text-center">
-              <h3 class="text-2xl font-black uppercase italic">
-                Sokea Sokkong
-              </h3>
-              <p
-                class="text-primary font-bold uppercase tracking-widest text-sm"
-              >
-                Leader
-              </p>
-            </div>
-          </div>
-
-          <!-- Team Member 2 -->
-          <div class="team-member-card group w-full sm:w-60">
-            <div
-              class="relative h-96 rounded-[3rem] overflow-hidden mb-6 shadow-xl"
-            >
-              <img
-                src="./picture/cv.jpg"
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                alt="Team 2"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-8"
-              ></div>
-            </div>
-            <div class="text-center">
-              <h3 class="text-2xl font-black uppercase italic">
-                Chet Sreyneang
-              </h3>
-              <p
-                class="text-primary font-bold uppercase tracking-widest text-sm"
-              >
-                Sub leader
-              </p>
-            </div>
-          </div>
-
-          <!-- Team Member 3 -->
-          <div class="team-member-card group w-full sm:w-60">
-            <div
-              class="relative h-96 rounded-[3rem] overflow-hidden mb-6 shadow-xl"
-            >
-              <img
-                src="./picture/photo_2026-05-01_12-58-57.jpg"
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                alt="Team 3"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-8"
-              >
-                <div class="flex gap-4"></div>
-              </div>
-            </div>
-            <div class="text-center">
-              <h3 class="text-2xl font-black uppercase italic">Thea Sokheng</h3>
-              <p
-                class="text-primary font-bold uppercase tracking-widest text-sm"
-              >
-                Member
-              </p>
-            </div>
-          </div>
-
-          <!-- Team Member 4 -->
-          <div class="team-member-card group w-full sm:w-60">
-            <div
-              class="relative h-96 rounded-[3rem] overflow-hidden mb-6 shadow-xl"
-            >
-              <img
-                src="./picture/photo_2026-05-01_12-40-20.jpg"
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                alt="Team 4"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-8"
-              >
-                <div class="flex gap-4"></div>
-              </div>
-            </div>
-            <div class="text-center">
-              <h3 class="text-2xl font-black uppercase italic">Dim Navin</h3>
-              <p
-                class="text-primary font-bold uppercase tracking-widest text-sm"
-              >
-                Member
-              </p>
-            </div>
-          </div>
-          <!-- Team Member 5 -->
-          <div class="team-member-card group w-full sm:w-60">
-            <div
-              class="relative h-96 rounded-[3rem] overflow-hidden mb-6 shadow-xl"
-            >
-              <img
-                src="./picture/photo_2026-05-01_13-16-26.jpg"
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                alt="Team 4"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-8"
-              >
-                <div class="flex gap-4"></div>
-              </div>
-            </div>
-            <div class="text-center">
-              <h3 class="text-2xl font-black uppercase italic">
-                Sun Rathanaksathya
-              </h3>
-              <p
-                class="text-primary font-bold uppercase tracking-widest text-sm"
-              >
-                Member
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Contact Us Section -->
     <section id="contact" class="py-20 bg-slate-50 dark:bg-slate-900/50">
       <div class="max-w-7xl mx-auto px-4 lg:px-8">

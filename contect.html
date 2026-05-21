@@ -4,26 +4,7 @@
   x-data="{ 
     darkMode: localStorage.getItem('theme') === 'dark', 
     mobileMenu: false,
-    cartOpen: false,
-    cart: [],
-    addToCart(item) {
-      const existing = this.cart.find(i => i.id === item.id);
-      if (existing) {
-        existing.quantity++;
-      } else {
-        this.cart.push({ ...item, quantity: 1 });
-      }
-      this.cartOpen = true;
-    },
-    removeFromCart(index) {
-      this.cart.splice(index, 1);
-    },
-    get cartTotal() {
-      return this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-    },
-    get cartCount() {
-      return this.cart.reduce((sum, item) => sum + item.quantity, 0);
-    }
+
   }"
   @add-to-cart.window="addToCart($event.detail)"
   :class="{ 'dark': darkMode }"
